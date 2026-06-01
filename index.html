@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thiên Hà Lời Chúc Gửi Hải Hà Của Khôi Quang :3 ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #020005;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        /* NỀN TRỜI SAO */
+        .star-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px);
+            background-size: 200px 200px;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* MÀN 1: MƯA CHỮ RƠI */
+        #galaxy-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            perspective: 800px; 
+            perspective-origin: 50% 50%;
+            transition: opacity 0.8s ease-in-out;
+            z-index: 5;
+        }
+        #galaxy-space {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateX(25deg) rotateY(-20deg);
+            will-change: transform;
+        }
+        .meteor-stream {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fall var(--speed) linear infinite;
+            animation-delay: var(--delay);
+            top: -500px; 
+            will-change: transform;
+        }
+        .meteor-tail {
+            width: 2px;
+            height: var(--tail-height);
+            background: linear-gradient(to bottom, transparent, rgba(255, 20, 147, 0.4), #ff69b4);
+            opacity: 0.7;
+        }
+        .meteor-text {
+            color: #ff85a2;
+            font-family: 'Great Vibes', 'Dancing Script', cursive;
+            font-size: var(--font-size);
+            font-weight: bold;
+            white-space: nowrap;
+            text-shadow: 0 0 10px rgba(255, 10, 84, 0.9), 0 0 20px rgba(255, 10, 84, 0.4);
+            margin-top: 2px;
+            padding: 2px 10px;
+            letter-spacing: 1px;
+        }
+        .meteor-heart {
+            font-size: var(--font-size);
+            filter: drop-shadow(0 0 8px #ff0a54);
+            margin-top: 2px;
+        }
+        .meteor-image {
+            width: var(--img-w);
+            height: var(--img-h);
+            object-fit: cover;
+            border-radius: 16px;
+            border: 2px solid rgba(255, 133, 162, 0.5);
+            box-shadow: 0 0 15px rgba(255, 10, 84, 0.6);
+            margin-top: 4px;
+        }
+
+        /* MÀN 2 & 3: CONTAINER GIỮ TÂM KHỐI CẦU TUYỆT ĐỐI */
+        #sphere-container {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 10;
+            perspective-origin: 50% 50%;
+        }
+        .view-outside {
+            perspective: 1100px;
+        }
+        .view-inside {
+            perspective: 350px; /* Tiêu cự rộng để ôm trọn panorama từ trong lòng */
+        }
+        
+        /* KHỐI GỐC ĐẶT CHÍNH GIỮA MÀN HÌNH */
+        #photo-sphere {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0;
+            height: 0;
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            transition: transform 0.4s cubic-bezier(0.1, 0.8, 0.2, 1);
+            will-change: transform;
+        }
+        .sphere-photo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 85px;  
+            height: 120px;
+            margin-left: -42.5px;
+            margin-top: -60px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255, 133, 162, 0.6);
+            box-shadow: 0 0 12px rgba(255, 10, 84, 0.35);
+            transition: transform 1.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+            backface-visibility: visible;
+            transform-origin: center center;
+        }
+
+        /* GIAO DIỆN NÚT BẤM VÀ UI */
+        .start-overlay {
+            position: relative;
+            z-index: 999;
+            text-align: center;
+        }
+        .start-btn {
+            background: rgba(255, 71, 126, 0.15);
+            color: #ff85a2;
+            border: 2px solid #ff477e;
+            padding: 18px 36px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 0 25px rgba(255, 71, 126, 0.6);
+            cursor: pointer;
+            text-shadow: 0 0 5px #ff477e;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .hint {
+            position: absolute;
+            bottom: 30px;
+            color: rgba(255, 182, 193, 0.8);
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            letter-spacing: 1px;
+            pointer-events: none;
+            z-index: 100;
+            text-shadow: 0 0 8px rgba(255, 71, 126, 0.8);
+            text-align: center;
+            width: 100%;
+            transition: opacity 0.5s;
+        }
+        .hidden { opacity: 0 !important; pointer-events: none !important; }
+
+        @keyframes fall {
+            0% { transform: translateY(0) translateZ(var(--z-pos)); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(calc(100vh + 600px)) translateZ(var(--z-pos)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="star-background" id="stars"></div>
+
+    <div class="start-overlay" id="overlay">
+        <button class="start-btn" onclick="initGalaxy(event)">Thiên Hà Lời Chúc Gửi Hải Hà Của Khôi Quang :3 ✨</button>
+    </div>
+
+    <div id="galaxy-container">
+        <div id="galaxy-space"></div>
+    </div>
+
+    <div id="sphere-container" class="view-outside">
+        <div id="photo-sphere"></div>
+    </div>
+
+    <div class="hint id-hint hidden">Vuốt nhẹ để nghiêng thêm góc nhìn 3D nhóoo 💕</div>
+
+    <script>
+        const baseImages = [
+            "https://i.ibb.co/k20Pr3Ly/a9ee06c2-8014-4103-a4f6-233e379b1a5c.jpg",
+            "https://i.ibb.co/rXTp3Nh/9fcab8ac-994e-451f-a266-62e00ca66adc.jpg",
+            "https://i.ibb.co/VWZXfjs7/360d5da8-d114-4949-a1c4-c8be00025e86.jpg",
+            "https://i.ibb.co/KxQTK8KT/ddc7ad0b-e71c-4bc0-96fe-16becfedcb35.jpg",
+            "https://i.ibb.co/Ngm21qRM/ca6046a8-7739-4b25-ab70-046279ab9048.jpg",
+            "https://i.ibb.co/ycqZv9fh/25df374e-c285-4e6c-a373-56a9a68ab74f.jpg",
+            "https://i.ibb.co/Xk4x5g42/d847b2ae-d772-426c-9078-d1ea0651ffeb.jpg",
+            "https://i.ibb.co/jPLZZCQd/57fe3b74-1b5a-4e48-97ed-e7395e529d30.jpg",
+            "https://i.ibb.co/QFqQR4bJ/0dc28c54-6824-4113-abcc-ade6768d6dc6.jpg",
+            "https://i.ibb.co/chBbsXSN/17a62829-65c2-4656-8183-27fa7e2fc611.jpg",
+            "https://i.ibb.co/B5Jxnc7t/93efed50-310f-4589-a4f2-30469489ccac.jpg",
+            "https://i.ibb.co/R49CPxKz/606e2554-06a0-4309-a7be-d02d97478d44.jpg",
+            "https://i.ibb.co/ZR3b2qRP/95dde7e3-09b0-47c6-8f94-0a9a800eb81d.jpg",
+            "https://i.ibb.co/zVjbv1pp/87a10f11-b116-436c-b57e-330ac2f548b1.jpg",
+            "https://i.ibb.co/0pkLN1wB/e2fe5cf1-929a-4f72-9f55-6d712663a055.jpg",
+            "https://i.ibb.co/TMFXtLNg/07230191-ed81-4ea2-8e87-84210a9ff05f.jpg",
+            "https://i.ibb.co/4nRKHMBQ/def198ed-094a-434e-9119-afda6e916bcd.jpg",
+            "https://i.ibb.co/YFmtjxRV/2f93e22c-e293-4b83-8a37-186cf4a3b6fc.jpg",
+            "https://i.ibb.co/qYQzJ0Hr/28ab9e51-ad73-4d6c-b198-b9ba5cc1ebd2.jpg",
+            "https://i.ibb.co/qMb8wq6k/4afe3434-2587-4c14-9c52-cd796111a226.jpg",
+            "https://i.ibb.co/3yJjx10j/fd75d068-cb59-4df3-b02f-da862d5412a5.jpg",
+            "https://i.ibb.co/HpNNYpSP/97705099-4fb0-41a3-85e1-530a135ad0b7.jpg",
+            "https://i.ibb.co/h1L5XcGT/356a76f2-8b6c-4002-b936-f2042b877ce4.jpg",
+            "https://i.ibb.co/60NyVb4X/7e78524b-a7f5-47ef-8760-c2a66326de87.jpg",
+            "https://i.ibb.co/zHsDxRNf/32ddd2a0-5b66-4c26-b05d-78e1e28d5ba0.jpg",
+            "https://i.ibb.co/x8ByTCJY/96b7e21d-1d20-4aa6-8eb9-886322374da6.jpg",
+            "https://i.ibb.co/PzTRzq9p/c49bb3db-408c-42cf-a840-184473da594a.jpg",
+            "https://i.ibb.co/HpfDRT83/ce0ee2c4-9182-4aa1-8e00-e8cc3a213844.jpg",
+            "https://i.ibb.co/gFrs9s4h/d475fa82-a1ad-455e-8faa-eba500444252.jpg",
+            "https://i.ibb.co/3yR8Fzr7/5ac690e2-bb81-4b1d-92eb-dec378f0f2f2.jpg",
+            "https://i.ibb.co/PsTQXvvv/7c0bfbcf-5ac7-4ba3-aee5-79a148352cd9.jpg"
+        ];
+
+        // 93 ảnh chạy dày đặc phủ kín bề mặt
+        const myImages = [...baseImages, ...baseImages, ...baseImages];
+
+        const messages = [
+            "Chúc bé Hải Hà của anh 1/6 vui vẻ", "anh yêu bé", "bé là em bé đối với anh",
+            "hạnh phúc khi mỗi ngày đều có bé", "luôn yêu bé", "bé đáng yêu", "yêu bé",
+            "bé luôn vui vẻ hạnh phúc", "chúc bé mãi yêu anh", "cảm ơn bé đã đến bên anh",
+            "bé là điều tuyệt vời nhất", "mong bé luôn cười thật nhiều", "anh sẽ luôn ở bên bé",
+            "chúc bé mọi điều tốt đẹp", "bé là ánh nắng của anh", "mong bé luôn bình an",
+            "mỗi ngày có bé đều thật đặc biệt", "bé xứng đáng với những điều tốt đẹp nhất",
+            "anh thích ngắm bé cười", "nụ cười của bé làm anh hạnh phúc", "cảm ơn bé vì đã yêu anh",
+            "mong mọi ước mơ của bé thành hiện thực", "bé luôn là niềm tự hào của anh",
+            "chúc bé tuổi mới thật nhiều niềm vui", "anh mong bé luôn khỏe mạnh",
+            "anh sẽ yêu bé nhiều hơn mỗi ngày", "bé là món quà quý giá của anh",
+            "mong bé luôn được yêu thương", "chúc bé gặp nhiều may mắn", "anh yêu sự đáng yêu của bé",
+            "mong bé luôn giữ được sự hồn nhiên", "bé làm cuộc sống của anh ý nghĩa hơn",
+            "anh nhớ bé thật nhiều", "mong bé luôn hạnh phúc với những điều giản đơn",
+            "bé là công chúa nhỏ của anh", "chúc bé có thật nhiều tiếng cười",
+            "mong bé luôn tự tin và rạng rỡ", "anh sẽ luôn lắng nghe bé", "anh thích mọi điều thuộc về bé",
+            "mong bé luôn được che chở", "bé là động lực của anh", "được gặp bé là điều may mắn",
+            "mong trái tim bé luôn ấm áp", "anh thương bé rất nhiều", "chúc bé luôn được yêu chiều",
+            "mong bé mãi giữ nụ cười xinh", "anh muốn cùng bé đi qua thật nhiều mùa 1/6",
+            "bé là điều ngọt ngào nhất", "mong bé luôn an nhiên và hạnh phúc", "chỉ cần bé vui là anh vui",
+            "anh sẽ luôn trân trọng bé", "bé làm thế giới của anh đẹp hơn", "mong bé mãi là cô gái hạnh phúc",
+            "anh yêu bé hôm nay, ngày mai và mãi mãi", "chúc bé một đời bình yên",
+            "cảm ơn bé vì đã xuất hiện trong cuộc đời anh", "mong mỗi ngày của bé đều ngập tràn yêu thương",
+            "bé là điều anh muốn giữ gìn nhất", "1/6 thật vui và thật hạnh phúc nhé bé yêu"
+        ];
+        
+        const hearts = ["❤️", "💖", "💕", "✨", "🎀", "💘", "🌸"];
+
+        let currentStage = 0; 
+        const galaxyContainer = document.getElementById('galaxy-container');
+        const galaxySpace = document.getElementById('galaxy-space');
+        const sphereContainer = document.getElementById('sphere-container');
+        const photoSphere = document.getElementById('photo-sphere');
+        const overlay = document.getElementById('overlay');
+        const hint = document.querySelector('.hint');
+        const stars = document.getElementById('stars');
+
+        function initGalaxy(e) {
+            e.stopPropagation();
+            overlay.classList.add('hidden');
+            hint.classList.remove('hidden');
+            currentStage = 1;
+            
+            const totalStreams = 80;
+            for (let i = 0; i < totalStreams; i++) {
+                createMeteor(i, totalStreams);
+            }
+            setupInteractions();
+        }
+
+        function createMeteor(index, total) {
+            const stream = document.createElement('div');
+            stream.className = 'meteor-stream';
+            stream.style.left = `${(index / total) * 100}%`;
+
+            const zPos = Math.floor(Math.random() * 600) - 300; 
+            const speed = Math.random() * 4 + 5.5; 
+            const delay = Math.random() * -10; 
+            const tailHeight = Math.floor(Math.random() * 120) + 80; 
+            const fontSize = Math.floor(Math.random() * 8) + 22; 
+            const imgW = Math.floor(Math.random() * 40) + 95; 
+            const imgH = Math.floor(imgW * 1.3); 
+
+            stream.style.setProperty('--z-pos', `${zPos}px`);
+            stream.style.setProperty('--speed', `${speed}s`);
+            stream.style.setProperty('--delay', `${delay}s`);
+            stream.style.setProperty('--tail-height', `${tailHeight}px`);
+            stream.style.setProperty('--font-size', `${fontSize}px`);
+            stream.style.setProperty('--img-w', `${imgW}px`);
+            stream.style.setProperty('--img-h', `${imgH}px`);
+
+            const tail = document.createElement('div');
+            tail.className = 'meteor-tail';
+            stream.appendChild(tail);
+
+            if (index % 6 === 0 && baseImages.length > 0) {
+                const imgNode = document.createElement('img');
+                imgNode.className = 'meteor-image';
+                imgNode.src = baseImages[Math.floor(Math.random() * baseImages.length)];
+                stream.appendChild(imgNode);
+            } else if (index % 6 === 1) {
+                const heartNode = document.createElement('div');
+                heartNode.className = 'meteor-heart';
+                heartNode.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                stream.appendChild(heartNode);
+            } else {
+                const textNode = document.createElement('div');
+                textNode.className = 'meteor-text';
+                textNode.innerText = messages[Math.floor(Math.random() * messages.length)];
+                stream.appendChild(textNode);
+            }
+            galaxySpace.appendChild(stream);
+        }
+
+        function buildOutsideSphere() {
+            currentStage = 2;
+            galaxyContainer.style.opacity = '0';
+            setTimeout(() => galaxyContainer.style.display = 'none', 800);
+
+            sphereContainer.style.display = 'block';
+            setTimeout(() => sphereContainer.style.opacity = '1', 50);
+            hint.innerText = "Vuốt để xoay quả cầu ảnh kỷ niệm dày đặc. Chạm tiếp để đi vào bên trong nhé! 🌐";
+
+            const count = myImages.length;
+            
+            for (let i = 0; i < count; i++) {
+                const img = document.createElement('img');
+                img.className = 'sphere-photo';
+                img.src = myImages[i];
+                photoSphere.appendChild(img);
+
+                // Fibonacci toán học định vị 3D chuẩn xác quanh một tâm cố định
+                const phi = Math.acos(-1 + (2 * i) / count);
+                const theta = Math.sqrt(count * Math.PI) * phi;
+                const lat = (phi * 180) / Math.PI - 90;
+                const lon = (theta * 180) / Math.PI;
+                
+                img.setAttribute('data-lon', lon);
+                img.setAttribute('data-lat', lat);
+
+                setTimeout(() => {
+                    // Khoảng cách bên ngoài giãn rộng ra 360px để triệt tiêu hiện tượng chồng chéo nát ảnh
+                    img.style.transform = `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(360px)`;
+                }, i * 6); 
+            }
+        }
+
+        function enterInsideSphere() {
+            currentStage = 3;
+            stars.style.opacity = '0.65'; 
+            sphereContainer.className = "view-inside";
+            hint.innerText = "Bé đang ở TÂM thiên hà ảnh rồi! Xoay góc nhìn 360 độ ngắm xung quanh nhóoo ✨💕";
+
+            const photos = document.querySelectorAll('.sphere-photo');
+            photos.forEach(img => {
+                const lon = img.getAttribute('data-lon');
+                const lat = img.getAttribute('data-lat');
+                // Chuyển khối ảnh lật ngược lại ôm lấy tâm nhìn mà camera vẫn đứng chính giữa (translateZ âm)
+                img.style.transform = `rotateY(${lon}deg) rotateX(${-lat}deg) translateZ(-380px) rotateY(180deg)`;
+            });
+
+            // Reset trục xoay của lõi về mặc định để cố định điểm nhìn của mắt ở chính tâm khối
+            rotX = 0; rotY = 0;
+            photoSphere.style.transform = `rotateX(0deg) rotateY(0deg)`;
+        }
+
+        // HỆ THỐNG ĐIỀU HƯỚNG TRỤC XOAY XOAY CAMERA CHUẨN ĐỒNG TÂM
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        let rotX = 0, rotY = 0; 
+        let rainAddX = 0, rainAddY = 0; 
+
+        function setupInteractions() {
+            const onStart = (x, y) => {
+                isDragging = true;
+                startX = x;
+                startY = y;
+            };
+
+            const onMove = (e, x, y) => {
+                if (!isDragging) return;
+                if (e.cancelable) e.preventDefault();
+
+                const dx = x - startX;
+                const dy = y - startY;
+
+                if (currentStage === 1) {
+                    rainAddY += dx * 0.15;
+                    rainAddX -= dy * 0.15;
+                    rainAddX = Math.min(Math.max(rainAddX, -15), 15);
+                    rainAddY = Math.min(Math.max(rainAddY, -15), 15);
+                    galaxySpace.style.transform = `rotateX(${25 + rainAddX}deg) rotateY(${-20 + rainAddY}deg)`;
+                } 
+                else if (currentStage === 2) {
+                    rotY += dx * 0.2;
+                    rotX -= dy * 0.2;
+                    photoSphere.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+                } 
+                else if (currentStage === 3) {
+                    // Đảo chiều điều khiển khi ở trong tâm để tạo cảm giác quét mắt nhìn tự nhiên nhất
+                    rotY -= dx * 0.25;
+                    rotX += dy * 0.25;
+                    rotX = Math.min(Math.max(rotX, -75), 75); // Giới hạn góc ngước mắt nhìn lên/xuống chống lộn nhào góc
+                    photoSphere.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+                }
+
+                startX = x;
+                startY = y;
+            };
+
+            const onEnd = () => {
+                isDragging = false;
+            };
+
+            window.addEventListener('click', (e) => {
+                if (e.target.closest('.start-btn')) return;
+                if (currentStage === 1) buildOutsideSphere();
+                else if (currentStage === 2) enterInsideSphere();
+            });
+
+            window.addEventListener('mousedown', (e) => {
+                if (e.target.closest('.start-btn')) return;
+                onStart(e.clientX, e.clientY);
+            });
+            window.addEventListener('mousemove', (e) => onMove(e, e.clientX, e.clientY));
+            window.addEventListener('mouseup', onEnd);
+            
+            window.addEventListener('touchstart', (e) => {
+                if (e.target.closest('.start-btn')) return;
+                onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            
+            window.addEventListener('touchmove', (e) => {
+                onMove(e, e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: false });
+            
+            window.addEventListener('touchend', onEnd);
+        }
+    </script>
+</body>
+</html>
